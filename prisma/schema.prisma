@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Pessoa que participa de uma ou mais partidas.
+model Jogador {
+  id        String   @id
+  nome      String
+  criadoEm  DateTime @default(now()) @map("criado_em")
+  partidas  PartidaJogador[]
+
+  @@map("jogadores")
+}
+
+/// Partida persistida. O tabuleiro vive em estado_jogo, produzido pelo domínio.
+model Partida {
+  id             String   @id
+  tipo           String
+  variante       String
+  estado         String
+  vencedorId     String?  @map("vencedor_id")
+  jogadorDaVezId String   @map("jogador_da_vez_id")
+  estadoJogo     Json     @map("estado_jogo")
+  criadoEm       DateTime @default(now()) @map("criado_em")
+  atualizadoEm   DateTime @updatedAt @map("atualizado_em")
+  jogadores      PartidaJogador[]
+  jogadas        JogadaRegistro[]
+
+  @@index([criadoEm])
+  @@map("partidas")
+}
+
+model PartidaJogador {
+  id        String  @id
+  partidaId String  @map("partida_id")
+  jogadorId String  @map("jogador_id")
+  ordem     Int
+  cor       String
+  texto     String
+  simbolo   String
+  partida   Partida @relation(fields: [partidaId], references: [id], onDelete: Cascade)
+  jogador   Jogador @relation(fields: [jogadorId], references: [id])
+
+  @@unique([partidaId, jogadorId])
+  @@unique([partidaId, ordem])
+  @@map("partida_jogadores")
+}
+
+model JogadaRegistro {
+  id         String   @id
+  partidaId  String   @map("partida_id")
+  jogadorId  String   @map("jogador_id")
+  descricao  String
+  payload    Json
+  criadoEm   DateTime @default(now()) @map("criado_em")
+  partida    Partida  @relation(fields: [partidaId], references: [id], onDelete: Cascade)
+
+  @@index([partidaId, criadoEm])
+  @@map("jogadas")
+}

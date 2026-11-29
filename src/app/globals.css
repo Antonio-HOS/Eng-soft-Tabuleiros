@@ -1,0 +1,210 @@
+:root {
+  --ink: #241c16;
+  --ink-soft: #5c5146;
+  --paper: #f4efe4;
+  --paper-strong: #fffaf2;
+  --line: #e3d5c3;
+  --clay: #c4491d;
+  --clay-dark: #8d3013;
+  --felt: #1f4d38;
+  --felt-soft: #2f6a4e;
+  --cream: #f3e6c8;
+  --shadow: 0 18px 40px rgba(36, 28, 22, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(196, 73, 29, 0.08), transparent 28rem),
+    var(--paper);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+}
+
+a { color: var(--clay-dark); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+h1, h2, h3, .marca { font-family: var(--font-display), Georgia, serif; font-weight: 560; letter-spacing: -0.03em; }
+h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 0.95; margin: 0.2rem 0 0.8rem; }
+h2 { font-size: 1.5rem; margin: 0 0 0.8rem; }
+p { line-height: 1.55; }
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 6vw;
+}
+.marca { color: var(--ink); text-decoration: none; font-size: 1.4rem; }
+.topo nav { display: flex; gap: 1.2rem; }
+
+.pagina { width: min(1120px, calc(100% - 8vw)); margin: 0 auto 4rem; }
+.pagina.estreita { width: min(720px, calc(100% - 8vw)); }
+.selo {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: var(--clay-dark);
+}
+.lead { max-width: 42rem; color: var(--ink-soft); font-size: 1.12rem; }
+.meta, small { color: var(--ink-soft); }
+
+.padroes, .cartoes, .jogadores { display: grid; gap: 1rem; }
+.padroes { grid-template-columns: repeat(3, 1fr); margin: 2rem 0 3rem; }
+.cartoes { grid-template-columns: repeat(4, 1fr); }
+.padroes article, .cartao, .formulario, .jogadores article, aside, .banner {
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.padroes article, .cartao { padding: 1.1rem 1.15rem 1.2rem; }
+.cartao { display: flex; flex-direction: column; gap: 0.4rem; }
+.cartao .botao, .formulario .botao { margin-top: auto; align-self: flex-start; }
+.secao-topo, .mesa-topo { display: flex; justify-content: space-between; gap: 1rem; align-items: end; }
+
+.botao, button, select, input {
+  font: inherit;
+}
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  background: var(--clay);
+  color: #fffaf2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao:hover { background: var(--clay-dark); }
+.botao:disabled { opacity: 0.6; cursor: wait; }
+.botao-secundario { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.aviso {
+  background: #f8e4d8;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+}
+
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.lista a {
+  display: grid;
+  grid-template-columns: 1.2fr 1.6fr auto;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.formulario { display: grid; gap: 1rem; padding: 1.2rem; }
+.formulario label, .nomes label { display: grid; gap: 0.35rem; font-size: 0.92rem; }
+.formulario label.opcao { display: flex; align-items: flex-start; }
+input, select {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  color: var(--ink);
+}
+.nomes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+fieldset { border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 0.6rem; }
+.opcao { display: flex; gap: 0.7rem; align-items: flex-start; }
+.opcao small { display: block; }
+
+.jogadores { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 1rem 0; }
+.jogadores article { display: flex; gap: 0.75rem; align-items: center; padding: 0.8rem; }
+.jogadores .da-vez { outline: 2px solid var(--clay); }
+.ficha {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  font-weight: 650;
+}
+.banner { padding: 0.9rem 1rem; }
+
+.mesa-corpo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr); gap: 1.2rem; align-items: start; }
+aside { padding: 1rem 1.1rem; }
+.historico, .didatica { padding-left: 1.1rem; display: grid; gap: 0.55rem; }
+.historico li span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--cream);
+  font-size: 0.75rem;
+}
+
+.grade-envoltorio { width: min(100%, 38rem); }
+.grade-curta { width: min(100%, 22rem); }
+.grade {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.7rem;
+  background: #6b4226;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.casa {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  cursor: pointer;
+  position: relative;
+}
+.casa:disabled { cursor: default; }
+.clara { background: var(--cream); }
+.escura { background: var(--felt-soft); }
+.selecionada { outline: 3px solid #e2b33c; outline-offset: -3px; }
+.sugerida::after {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: rgba(226, 179, 60, 0.9);
+  position: absolute;
+}
+.casa .peca { position: relative; z-index: 1; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)); line-height: 1; }
+.indice, .letras span { color: #f3e6c8; font-size: 0.75rem; display: grid; place-items: center; }
+.letras { display: grid; margin-top: 0.2rem; }
+
+.ludo { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 0.8rem; align-items: center; }
+.ludo svg { width: 100%; height: auto; background: #204e3b; border-radius: 18px; }
+.ludo-anel { fill: none; stroke: rgba(243, 230, 200, 0.35); stroke-width: 28; }
+.ludo-indice { font-size: 8px; fill: #241c16; }
+.peao-numero { font-size: 9px; font-weight: 700; }
+.peao-jogavel { cursor: pointer; }
+.dado-painel { display: grid; justify-items: center; gap: 0.5rem; text-align: center; }
+.dado {
+  width: 4.2rem;
+  height: 4.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2rem;
+}
+.peoes-botoes { display: grid; gap: 0.4rem; }
+
+.swagger-pagina { background: white; min-height: calc(100vh - 4rem); }
+
+@media (max-width: 980px) {
+  .padroes, .cartoes, .mesa-corpo, .ludo, .lista a { grid-template-columns: 1fr; }
+  .nomes { grid-template-columns: 1fr; }
+  .topo { padding-inline: 1.1rem; }
+}
